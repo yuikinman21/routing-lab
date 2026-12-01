@@ -54,7 +54,8 @@
 - [x] 3. Reopen in Container して `clab version` が通るか確認（0.60.0）
 - [x] 4. `labs/00-hello`：FRR 2台を直結して ping（トポロジーは下記）
 - [x] 5. `.gitignore` に `clab-*/` を追加し、notes を書いて push
-- [ ] 6. `labs/00-static`（12/2）：README の「予想」を Yuiki が先に書く ← **次はここから**
+- [x] 6. `labs/00-static`：12/1 に前倒しで実施（2回検証）。README の観察・予想とのずれ・考察まで記入し push 済み
+- [ ] 7. `labs/01-ospf`（12/3 予定）：README の「目的」「構成」「予想」を Yuiki が先に書く ← **次はここから**
 
 ## 5. スケジュール
 
