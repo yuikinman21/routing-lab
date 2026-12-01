@@ -1,0 +1,28 @@
+name: static
+topology:
+  nodes:
+    r1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      exec:
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 192.168.1.1/24 dev lan
+        - ip addr add 10.0.12.1/24 dev eth1
+    r2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      exec:
+        - ip addr add 10.0.12.2/24 dev eth1
+        - ip addr add 10.0.23.2/24 dev eth2
+    r3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      exec:
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 192.168.3.1/24 dev lan
+        - ip addr add 10.0.23.3/24 dev eth1
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
+    - endpoints: ["r2:eth2", "r3:eth1"]

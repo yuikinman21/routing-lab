@@ -53,7 +53,8 @@
 - [x] 2. `.devcontainer/devcontainer.json` を配置
 - [x] 3. Reopen in Container して `clab version` が通るか確認（0.60.0）
 - [x] 4. `labs/00-hello`：FRR 2台を直結して ping（トポロジーは下記）
-- [ ] 5. `.gitignore` に `clab-*/` を追加し、notes を書いて push（.gitignore は追加済み） ← **次はここから**
+- [x] 5. `.gitignore` に `clab-*/` を追加し、notes を書いて push
+- [ ] 6. `labs/00-static`（12/2）：README の「予想」を Yuiki が先に書く ← **次はここから**
 
 ## 5. スケジュール
 
