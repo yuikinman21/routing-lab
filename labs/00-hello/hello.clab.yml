@@ -1,0 +1,15 @@
+name: hello
+topology:
+  nodes:
+    r1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      exec:
+        - ip addr add 10.0.12.1/24 dev eth1
+    r2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      exec:
+        - ip addr add 10.0.12.2/24 dev eth1
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
