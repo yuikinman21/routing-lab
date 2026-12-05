@@ -1,0 +1,75 @@
+name: hijack
+topology:
+  nodes:
+    r1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      binds:
+        - configs/r1/daemons:/etc/frr/daemons
+        - configs/r1/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip addr add 10.255.255.1/32 dev lo
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 203.0.113.1/24 dev lan
+        - ip addr add 203.0.113.129/24 dev lan
+        - ip addr add 10.0.12.1/24 dev eth1
+    r2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      binds:
+        - configs/r2/daemons:/etc/frr/daemons
+        - configs/r2/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip addr add 10.255.255.2/32 dev lo
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 192.168.2.1/24 dev lan
+        - ip addr add 10.0.12.2/24 dev eth1
+        - ip addr add 10.0.23.2/24 dev eth2
+    r3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      binds:
+        - configs/r3/daemons:/etc/frr/daemons
+        - configs/r3/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip addr add 10.255.255.3/32 dev lo
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 192.168.3.1/24 dev lan
+        - ip addr add 10.0.23.3/24 dev eth1
+        - ip addr add 10.0.34.3/24 dev eth2
+        - ip addr add 10.0.103.3/24 dev eth3
+    r4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      binds:
+        - configs/r4/daemons:/etc/frr/daemons
+        - configs/r4/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip addr add 10.255.255.4/32 dev lo
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 192.168.4.1/24 dev lan
+        - ip addr add 10.0.34.4/24 dev eth1
+    r10:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.4
+      binds:
+        - configs/r10/daemons:/etc/frr/daemons
+        - configs/r10/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip addr add 10.255.255.10/32 dev lo
+        - ip link add lan type dummy
+        - ip link set lan up
+        - ip addr add 198.51.100.1/24 dev lan
+        - ip link add fake type dummy
+        - ip link set fake up
+        - ip addr add 203.0.113.1/24 dev fake
+        - ip addr add 10.0.103.10/24 dev eth1
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
+    - endpoints: ["r2:eth2", "r3:eth1"]
+    - endpoints: ["r3:eth2", "r4:eth1"]
+    - endpoints: ["r3:eth3", "r10:eth1"]
