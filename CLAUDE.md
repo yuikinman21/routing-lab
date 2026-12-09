@@ -100,7 +100,7 @@ routing-lab/
 
 - 各ラボは `<name>.clab.yml`、`configs/<node>/`（frr.conf、daemons）、`README.md` を持つ。
 - `.gitignore` に `clab-*/`（containerlab が起動時に作る作業フォルダ）を入れる。
-- 答案の下書きはこのリポジトリに置かない（別の非公開の場所で管理する）。
+- 答案の下書きはこのリポジトリに commit しない。手元では `drafts/`（.gitignore 済み）に置いてよい（2026-12-08 に Yuiki が決定）。`git add -f` は使わない。公開前に `drafts/` が履歴に入っていないことを確認する。
 
 ### 各ラボの README の型
 
